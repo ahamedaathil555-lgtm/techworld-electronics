@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechWorld - Electronics and Gadgets online store">
+  <title>TechWorld | Electronics & Gadgets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="#home"><span>💻</span> TechWorld</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#account">Account</a><a href="#cart">Cart <span class="cart-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">NEXT-GEN TECHNOLOGY</span>
+      <h1>Power up your world with <span>better tech.</span></h1>
+      <p>Discover smartphones, laptops, audio, wearables and accessories from brands you trust.</p>
+      <div class="hero-actions"><a class="btn primary" href="#products">Shop Now →</a><a class="btn ghost" href="#about">Explore TechWorld</a></div>
+      <div class="trust-row"><span>✓ Secure checkout</span><span>✓ Fast delivery</span><span>✓ Easy returns</span></div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-device">📱</div>
+      <div><small>FEATURED DEVICE</small><h3>iPhone 15 Pro</h3><strong>$999.99</strong><button class="btn primary add-featured" data-id="1">Add to Cart</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">SHOP BY CATEGORY</span><h2>Find your next gadget</h2></div></div>
+    <div class="category-grid">
+      <button class="category-card" data-category="phones">📱<b>Phones</b><span>Latest smartphones</span></button>
+      <button class="category-card" data-category="laptops">💻<b>Laptops</b><span>Power for work & study</span></button>
+      <button class="category-card" data-category="audio">🎧<b>Audio</b><span>Sound that moves you</span></button>
+      <button class="category-card" data-category="wearables">⌚<b>Wearables</b><span>Smart everyday tech</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section products-section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">FEATURED PRODUCTS</span><h2>Tech worth talking about</h2></div>
+      <button class="btn ghost" id="clearFilters">Reset Filters</button>
+    </div>
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="Search products...">
+      <select id="categoryFilter"><option value="all">All categories</option><option value="phones">Phones</option><option value="laptops">Laptops & Tablets</option><option value="audio">Audio</option><option value="wearables">Wearables</option><option value="accessories">Accessories</option></select>
+      <select id="brandFilter"><option value="all">All brands</option><option>Apple</option><option>Samsung</option><option>Google</option><option>OnePlus</option><option>Dell</option><option>HP</option><option>Sony</option><option>Garmin</option><option>Anker</option></select>
+      <select id="priceFilter"><option value="all">Any price</option><option value="100">$100 or less</option><option value="500">$500 or less</option><option value="1000">$1,000 or less</option><option value="2000">$2,000 or less</option></select>
+      <select id="ratingFilter"><option value="all">Any rating</option><option value="4">4★ & up</option><option value="4.5">4.5★ & up</option></select>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty hidden" id="emptyProducts">No products match your filters.</p>
+  </div>
+</section>
+
+<section class="deal-banner"><div class="container deal-inner"><div><span class="eyebrow">LIMITED TIME</span><h2>Upgrade your setup. Save up to 20%.</h2><p>Selected accessories and audio products are on special offer.</p></div><a href="#products" class="btn primary">View Deals</a></div></section>
+
+<section class="section" id="cart">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">YOUR BAG</span><h2>Shopping Cart</h2></div></div>
+    <div class="cart-layout">
+      <div class="cart-list" id="cartList"></div>
+      <aside class="summary"><h3>Order Summary</h3><div class="sum-line"><span>Subtotal</span><b id="subtotal">$0.00</b></div><div class="sum-line"><span>Shipping</span><b id="shipping">$0.00</b></div><div class="sum-line"><span>Tax</span><b id="tax">$0.00</b></div><hr><div class="sum-line total"><span>Total</span><b id="grandTotal">$0.00</b></div><button class="btn primary full" id="checkoutBtn">Proceed to Checkout</button><small class="secure">🔒 Secure simulated payment</small></aside>
+    </div>
+  </div>
+</section>
+
+<section class="section checkout-section" id="checkout">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">CHECKOUT</span><h2>Complete your order</h2></div></div>
+    <form id="checkoutForm" class="checkout-grid">
+      <div class="form-card"><h3>Shipping Information</h3>
+        <div class="two"><label>First name<input required name="firstName"></label><label>Last name<input required name="lastName"></label></div>
+        <label>Email<input required type="email" name="email"></label><label>Phone<input required type="tel" name="phone"></label><label>Address<input required name="address"></label>
+        <div class="two"><label>City<input required name="city"></label><label>Postal code<input required name="postal"></label></div>
+      </div>
+      <div class="form-card"><h3>Payment Method</h3>
+        <label class="radio"><input type="radio" name="payment" value="card" checked> Credit / Debit Card</label>
+        <label class="radio"><input type="radio" name="payment" value="upi"> UPI (Simulation)</label>
+        <label class="radio"><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+        <div class="payment-box"><p>Demo checkout only — no real payment is processed.</p></div>
+        <div id="checkoutSummary"></div><button class="btn primary full" type="submit">Place Order</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section account" id="account">
+  <div class="container account-grid">
+    <div><span class="eyebrow">MY ACCOUNT</span><h2>Everything in one place.</h2><p>Simulated login, order history, saved addresses and wishlist are stored in your browser using localStorage.</p></div>
+    <form id="loginForm" class="form-card"><h3>Login / Register</h3><label>Email<input required type="email" id="loginEmail"></label><label>Password<input required type="password" id="loginPassword" minlength="6"></label><button class="btn primary full">Continue</button><p id="loginMessage" class="form-message"></p></form>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid"><div class="about-visual">⚡<span>TECH<br>MADE<br>SIMPLE</span></div><div><span class="eyebrow">ABOUT TECHWORLD</span><h2>Technology that fits your life.</h2><p>TechWorld is a student-built frontend e-commerce simulation focused on making electronics discovery simple, clear and enjoyable.</p><div class="stats"><div><b>50+</b><span>Products</span></div><div><b>5</b><span>Categories</span></div><div><b>24/7</b><span>Online</span></div></div></div></div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container contact-grid"><div><span class="eyebrow">CONTACT US</span><h2>Need help with your tech?</h2><p>Send us a message and our simulated support team will get back to you.</p><div class="contact-info"><span>📍 Chennai, Tamil Nadu, India</span><span>📞 +91 9600095045</span><span>✉️ mail@freeinternships.in</span></div></div>
+  <form id="contactForm" class="form-card"><label>Name<input required></label><label>Email<input required type="email"></label><label>Message<textarea required rows="5"></textarea></label><button class="btn primary">Send Message</button><p id="contactMessage" class="form-message"></p></form></div>
+</section>
+</main>
+
+<footer><div class="container footer-grid"><div><a class="logo" href="#home">💻 TechWorld</a><p>Modern electronics. Simple shopping.</p></div><div><b>Quick Links</b><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></div><div><b>Internship</b><span>Task ID: WD-EC-003</span><span>Student Code: DAS-EC-003</span><span>Data Alcott Systems</span></div></div><div class="copyright">© 2026 TechWorld — Internship project for Data Alcott Systems.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
